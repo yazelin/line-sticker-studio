@@ -16,6 +16,8 @@ import { createGeminiWebJsonClient, findDuplicateCampaign } from "./gemini-web-c
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
 const CAMPAIGNS_PATH = path.join(REPO_ROOT, "worker", "src", "campaigns.json");
+// 人工決定不收的活動文章（例如規範禁止 AI 作品），避免每週重新開 PR。
+const IGNORE_PATH = path.join(__dirname, "campaign-ignore.json");
 const PR_BODY_PATH = path.join(REPO_ROOT, ".github", "campaign-pr-body.md");
 
 // LINE Creators Magazine 台灣文章彙整頁。從周邊 HTML 找出符合
@@ -43,8 +45,9 @@ const geminiWebJson = createGeminiWebJsonClient({
 // 第一步：讀取既有活動資料。
 
 const existing = JSON.parse(await fs.readFile(CAMPAIGNS_PATH, "utf8"));
-const knownUrls = new Set(existing.map((c) => c.articleUrl));
-console.log(`已載入 ${existing.length} 個既有活動`);
+const ignored = JSON.parse(await fs.readFile(IGNORE_PATH, "utf8"));
+const knownUrls = new Set([...existing, ...ignored].map((c) => c.articleUrl));
+console.log(`已載入 ${existing.length} 個既有活動、${ignored.length} 篇忽略文章`);
 
 // 第二步：讀取活動列表並擷取候選文章網址。
 
