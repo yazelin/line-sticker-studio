@@ -149,5 +149,18 @@
     "forceWithText": null,
     "forceStyleHint": null,
     "extraPromptInstruction": "CAMPAIGN OVERRIDE — 「怪可愛的！自信辣妹貼圖特輯」: At least 8 of the 9 cells must read as either Y2K-style confident \"hot girl\" or humorous, chill scribble style. Choose ONE direction for the whole pack: (A) a confident, mischievous, slightly self-absorbed character with Y2K elements — bright saturated colors, bold outfits, long-leg proportions, butterflies, hearts, metallic accents; or (B) loose, deliberately rough hand-drawn doodle lines with a deadpan or teasing attitude. Attitude is the point: the character looks sure of itself in every cell. NO names, NO nicknames anywhere."
+  },
+  {
+    "id": "mini_cute",
+    "label": "迷你小可愛",
+    "fullName": "迷你小可愛貼圖特輯",
+    "submitTag": "迷你小可愛貼圖特輯",
+    "submitDeadline": "2027-03-14",
+    "bannerPeriod": "2027/03/17 ~ 03/30",
+    "blurb": "讓角色化身掌心袖珍主角，透過日常物件大小反差玩出療癒萌感。",
+    "articleUrl": "https://creator-mag-tw.weblog.to/archives/31969042.html",
+    "forceWithText": null,
+    "forceStyleHint": null,
+    "extraPromptInstruction": null
   }
 ]
